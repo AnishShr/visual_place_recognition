@@ -202,12 +202,12 @@ over the village and fields in the west.
 VPR runs once per second, so the estimate updates once per second. Keys: space pause, ← → 5 s, + −
 speed, 1–7 jump to a failure case, q quit.
 
-**Recording:** the whole flight at 2× speed is saved in
-[`outputs/results/visualization.mp4`](outputs/results/visualization.mp4) (174 s, 23 MB). It was made
-with `python visualize.py --save outputs/results/visualization.mp4 --speed 2 --crf 28`. The still below
-is failure case 1, the 1.2 km jump.
+![The whole flight at 12× speed: footage, GPS track, VPR estimates and error chart](outputs/results/visualization_preview.gif)
 
-![Visualization at t = 84 s](outputs/results/visualization_still.jpg)
+The preview above loops the whole flight at 12× speed (made with `--save
+outputs/results/visualization_preview.gif --speed 12 --scale 0.375`). The full-resolution recording at
+2× speed is [`outputs/results/visualization.mp4`](outputs/results/visualization.mp4) (174 s, 23 MB,
+made with `--save outputs/results/visualization.mp4 --speed 2 --crf 28`).
 
 ## 5. Failure and disagreement cases
 

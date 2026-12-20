@@ -16,6 +16,7 @@ case, q or Esc quit.
     python visualize.py                       # play in a window, real time
     python visualize.py --start 80 --speed 2  # start at 80 s, twice as fast
     python visualize.py --save data/replay/flight.mp4 --speed 2    # write a video file instead
+    python visualize.py --save preview.gif --speed 12 --scale 0.375  # looping GIF for a README
     python visualize.py --still 84            # one frame as JPEG -> outputs/results/visualization_still.jpg
 """
 from __future__ import annotations
@@ -498,11 +499,16 @@ def save_video(db: Dashboard, cap: cv2.VideoCapture, args) -> None:
     f1 = db.n_frames if args.end is None else min(db.n_frames, int(round(args.end * db.fps)))
     ow, oh = int(round(W * args.scale / 2)) * 2, int(round(H * args.scale / 2)) * 2
     args.save.parent.mkdir(parents=True, exist_ok=True)
+    if args.save.suffix.lower() == ".gif":  # a looping preview that plays inline in a GitHub README
+        out_args = ["-vf", f"fps={args.gif_fps},scale={ow}:-1:flags=lanczos,split[a][b];"
+                           "[a]palettegen=max_colors=96:stats_mode=diff[p];"
+                           "[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle"]
+    else:
+        out_args = [*(["-vf", f"scale={ow}:{oh}:flags=area"] if (ow, oh) != (W, H) else []),
+                    "-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart"]
     cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
-           "-s", f"{W}x{H}", "-r", f"{db.fps:.6f}", "-i", "-",
-           *(["-vf", f"scale={ow}:{oh}:flags=area"] if (ow, oh) != (W, H) else []),
-           "-c:v", "libx264", "-preset", "medium", "-crf", str(args.crf), "-pix_fmt", "yuv420p",
-           "-movflags", "+faststart", str(args.save)]
+           "-s", f"{W}x{H}", "-r", f"{db.fps:.6f}", "-i", "-", *out_args, str(args.save)]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     cap.set(cv2.CAP_PROP_POS_FRAMES, f0)
     n = 0
@@ -534,6 +540,7 @@ def main() -> None:
     ap.add_argument("--end", type=float, help="with --save: end time (s)")
     ap.add_argument("--scale", type=float, default=1.0, help="with --save: output size vs 1920x1080")
     ap.add_argument("--crf", type=int, default=26, help="with --save: H.264 quality, lower is better")
+    ap.add_argument("--gif-fps", type=float, default=4.0, help="with --save x.gif: frames per second")
     ap.add_argument("--still", type=float, help="write only the frame at this time (s) as an image")
     ap.add_argument("--still-out", type=Path, default=Path("outputs/results/visualization_still.jpg"))
     ap.add_argument("--queries", type=Path, default=Path("outputs/queries"))
