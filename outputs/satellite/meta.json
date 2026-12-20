@@ -1,0 +1,51 @@
+{
+  "source": "Esri World Imagery (Wayback): Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+  "release": {
+    "num": 27982,
+    "date": "2025-04-24"
+  },
+  "capture_at_centre": {
+    "date": "2024-08-16",
+    "days_from_flight": -48,
+    "resolution_m": 0.31,
+    "accuracy_m": 5.0,
+    "sensor": "WV03",
+    "provider": "Maxar"
+  },
+  "flight_date_from_srt": "2024-10-03",
+  "zoom": 18,
+  "metres_per_pixel_at_centre": 0.3976,
+  "mosaic": {
+    "path": "data/satellite/mosaic_27982_z18.png",
+    "size_px": [
+      6912,
+      7168
+    ],
+    "size_m": [
+      2748,
+      2850
+    ]
+  },
+  "flown_area_m": [
+    -616.9,
+    -679.8,
+    616.9,
+    679.8
+  ],
+  "tile_centre_area_m": [
+    -1116.9,
+    -1179.8,
+    1116.9,
+    1179.8
+  ],
+  "tile_m": 330.0,
+  "tile_px": 560,
+  "tile_metres_per_pixel": 0.5893,
+  "stride_m": 35.0,
+  "n_tiles": 4352,
+  "grid": [
+    64,
+    68
+  ],
+  "n_tiles_within_half_footprint_of_track": 863
+}

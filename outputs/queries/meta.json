@@ -1,0 +1,48 @@
+{
+  "video": "data/dji_20241003234052_0001_s.mp4",
+  "srt": "data/dji_20241003234052_0001_s.srt",
+  "video_fps": 29.97002997002997,
+  "n_frames": 10418,
+  "sample_rate_hz": 1.0,
+  "n_queries": 348,
+  "origin": {
+    "lat0": 48.253963,
+    "lon0": 25.888275
+  },
+  "camera_assumption": {
+    "diagonal_fov_deg": 84.0,
+    "footprint_m_at_median_alt": [
+      287.7,
+      161.8
+    ]
+  },
+  "legs_t_video_s": {
+    "1": [
+      2.235,
+      58.988
+    ],
+    "2": [
+      77.606,
+      138.196
+    ],
+    "3": [
+      155.612,
+      208.195
+    ],
+    "4": [
+      226.713,
+      278.595
+    ],
+    "5": [
+      308.023,
+      345.691
+    ]
+  },
+  "queries_by_phase": {
+    "leg": 260,
+    "connector": 38,
+    "turn": 50
+  },
+  "median_step_between_queries_m": 14.9,
+  "track_length_m": 4794.0
+}

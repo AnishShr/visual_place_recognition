@@ -1,0 +1,117 @@
+{
+  "model": {
+    "repo": "onnx-community/dinov2-with-registers-giant",
+    "revision": "5029fdc5ca9838f6df6ead077c822f32e4b01280",
+    "layer": 31,
+    "facet": "value",
+    "tensor": "/encoder/layer.31/attention/attention/value/Add_output_0",
+    "precision": "fp16",
+    "prefix_tokens_dropped": 5,
+    "runtime": "onnxruntime CUDAExecutionProvider"
+  },
+  "input_px": 560,
+  "patch_grid": [
+    40,
+    40
+  ],
+  "vlad": {
+    "clusters": 32,
+    "dim": 49152,
+    "vocabulary_tiles": 435,
+    "vocabulary_patches": 55680,
+    "cluster_sizes": [
+      1505,
+      1654,
+      1010,
+      1474,
+      1247,
+      1334,
+      2525,
+      929,
+      1456,
+      3854,
+      1746,
+      2151,
+      2208,
+      2979,
+      1820,
+      2110,
+      971,
+      1486,
+      2247,
+      950,
+      1045,
+      1990,
+      918,
+      1720,
+      2726,
+      1377,
+      2073,
+      1669,
+      1658,
+      1937,
+      1023,
+      1888
+    ],
+    "fitted_on": "satellite tiles only",
+    "seed": 0
+  },
+  "gem": {
+    "p": 3.0,
+    "dim": 1536
+  },
+  "n_tiles": 4352,
+  "n_queries": 348,
+  "query_valid_patches": {
+    "query_fov84": {
+      "min": 588,
+      "median": 614,
+      "max": 640,
+      "of": 1600
+    },
+    "query_fov84_norot": {
+      "min": 612,
+      "median": 612,
+      "max": 612,
+      "of": 1600
+    },
+    "query": {
+      "min": 602,
+      "median": 869,
+      "max": 980,
+      "of": 1600
+    },
+    "query_norot": {
+      "min": 612,
+      "median": 880,
+      "max": 960,
+      "of": 1600
+    }
+  },
+  "timings": {
+    "vocabulary_s": 96.2,
+    "database_s": 1047.2,
+    "query_fov84_s": 78.0,
+    "query_fov84_norot_s": 78.6,
+    "query_s": 79.2,
+    "query_norot_s": 79.0
+  },
+  "batch": 1,
+  "files": [
+    "db_gem.npy",
+    "db_vlad.npy",
+    "query_fov84_gem.npy",
+    "query_fov84_norot_gem.npy",
+    "query_fov84_norot_vlad.npy",
+    "query_fov84_vlad.npy",
+    "query_gem.npy",
+    "query_norot_gem.npy",
+    "query_norot_vlad.npy",
+    "query_vlad.npy",
+    "vocabulary.npy"
+  ],
+  "query_footprint": {
+    "query_fov84": "assumed: 84 deg diagonal FOV at the SRT altitude above takeoff",
+    "query": "measured from frame-to-frame motion (outputs/queries/scale.csv)"
+  }
+}

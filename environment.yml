@@ -1,0 +1,20 @@
+# conda env create -f environment.yml && conda activate vpr
+# Step 3 needs an NVIDIA GPU with a driver for CUDA 13 (nvidia-smi shows "CUDA Version: 13.x" or higher).
+# Versions are the ones this was tested with.
+name: vpr
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5
+  - matplotlib=3.11
+  - pip
+  - pip:
+      # The GUI build of OpenCV, so visualize.py can open a window (do not also install the headless one).
+      - opencv-python==5.1.0.95
+      # Descriptors are computed with ONNX Runtime on the GPU. The [cuda,cudnn] extra installs the CUDA 13
+      # and cuDNN 9 libraries as pip packages, so no system CUDA toolkit is needed.
+      - onnxruntime-gpu[cuda,cudnn]==1.32.0
+      - onnx==1.24.0
+      # visualize.py --save: an ffmpeg with H.264, so saved videos play in browsers.
+      - imageio-ffmpeg==0.8.2

@@ -1,0 +1,8 @@
+case,query_id,t_video,phase,leg,rule,top1_err_m,gem_top1_err_m,rank_first_correct_50m,margin,top1_tile,image
+1,84,83.978,leg,2,largest top-1 error on a survey leg,1219.9,181.1,20,0.0050,183,outputs/results/failure_cases/case1_q084.jpg
+2,122,121.981,leg,2,longest run of survey-leg queries more than 200 m off (middle query),229.9,347.3,24,0.0058,2091,outputs/results/failure_cases/case2_q122.jpg
+3,282,281.998,turn,0,tile that is the wrong top-1 for the most queries (13): its worst query,164.2,68.8,26,0.0097,3168,outputs/results/failure_cases/case3_q282.jpg
+4,136,135.994,leg,2,tile that is the wrong top-1 for the second most queries (7): its worst query,122.4,122.7,16,0.0201,2796,outputs/results/failure_cases/case4_q136.jpg
+5,38,38.002,leg,1,"most confident wrong answer (largest score gap, more than 100 m off)",101.2,71.5,32,0.0292,1702,outputs/results/failure_cases/case5_q038.jpg
+6,66,65.995,turn,0,largest top-1 error in a turn,340.5,95.2,9,0.0065,1815,outputs/results/failure_cases/case6_q066.jpg
+7,219,218.972,connector,0,"typical near miss: 50-100 m off, correct tile ranked 2nd (median error)",65.4,34.1,2,0.0006,1811,outputs/results/failure_cases/case7_q219.jpg

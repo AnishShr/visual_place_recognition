@@ -1,0 +1,219 @@
+{
+  "detector": "both",
+  "accepted": 244,
+  "of": 348,
+  "accepted_by_phase": {
+    "leg": "165/260",
+    "connector": "38/38",
+    "turn": "41/50"
+  },
+  "accepted_by_leg": {
+    "leg 1": "38/57",
+    "leg 2": "22/61",
+    "leg 3": "29/53",
+    "leg 4": "44/52",
+    "leg 5": "32/37"
+  },
+  "offset_m": {
+    "median": 5.6,
+    "p90": 10.6,
+    "max": 12.3
+  },
+  "mean_offset_east_north_m": [
+    -2.0,
+    1.8
+  ],
+  "rotation_deg": {
+    "median_abs": 1.58,
+    "p90_abs": 2.92
+  },
+  "scale": {
+    "median": 0.999,
+    "p10": 0.963,
+    "p90": 1.071
+  },
+  "heading_time_offset_s": -0.021,
+  "position_fit": {
+    "map_offset_east_m": [
+      -3.1,
+      -4.6,
+      -1.5
+    ],
+    "map_offset_north_m": [
+      2.0,
+      0.7,
+      3.2
+    ],
+    "time_offset_s": [
+      -0.284,
+      -0.326,
+      -0.234
+    ],
+    "note": "value, 95% block-bootstrap interval; vision - GPS = map offset + dt * velocity"
+  },
+  "max_abs_yaw_rate_in_accepted_dps": 34.4,
+  "by_detector": {
+    "both": {
+      "accepted": 244,
+      "of": 348,
+      "accepted_by_phase": {
+        "leg": "165/260",
+        "connector": "38/38",
+        "turn": "41/50"
+      },
+      "accepted_by_leg": {
+        "leg 1": "38/57",
+        "leg 2": "22/61",
+        "leg 3": "29/53",
+        "leg 4": "44/52",
+        "leg 5": "32/37"
+      },
+      "offset_m": {
+        "median": 5.6,
+        "p90": 10.6,
+        "max": 12.3
+      },
+      "mean_offset_east_north_m": [
+        -2.0,
+        1.8
+      ],
+      "rotation_deg": {
+        "median_abs": 1.58,
+        "p90_abs": 2.92
+      },
+      "scale": {
+        "median": 0.999,
+        "p10": 0.963,
+        "p90": 1.071
+      },
+      "heading_time_offset_s": -0.021,
+      "position_fit": {
+        "map_offset_east_m": [
+          -3.1,
+          -4.6,
+          -1.5
+        ],
+        "map_offset_north_m": [
+          2.0,
+          0.7,
+          3.2
+        ],
+        "time_offset_s": [
+          -0.284,
+          -0.326,
+          -0.234
+        ],
+        "note": "value, 95% block-bootstrap interval; vision - GPS = map offset + dt * velocity"
+      },
+      "max_abs_yaw_rate_in_accepted_dps": 34.4
+    },
+    "sift": {
+      "accepted": 149,
+      "of": 348,
+      "accepted_by_phase": {
+        "leg": "95/260",
+        "connector": "27/38",
+        "turn": "27/50"
+      },
+      "accepted_by_leg": {
+        "leg 1": "27/57",
+        "leg 2": "6/61",
+        "leg 3": "13/53",
+        "leg 4": "30/52",
+        "leg 5": "19/37"
+      },
+      "offset_m": {
+        "median": 5.1,
+        "p90": 11.0,
+        "max": 13.2
+      },
+      "mean_offset_east_north_m": [
+        -2.0,
+        1.6
+      ],
+      "rotation_deg": {
+        "median_abs": 1.51,
+        "p90_abs": 3.05
+      },
+      "scale": {
+        "median": 1.01,
+        "p10": 0.958,
+        "p90": 1.081
+      },
+      "heading_time_offset_s": -0.021,
+      "position_fit": {
+        "map_offset_east_m": [
+          -3.1,
+          -4.9,
+          -1.2
+        ],
+        "map_offset_north_m": [
+          1.9,
+          0.5,
+          3.2
+        ],
+        "time_offset_s": [
+          -0.304,
+          -0.354,
+          -0.243
+        ],
+        "note": "value, 95% block-bootstrap interval; vision - GPS = map offset + dt * velocity"
+      },
+      "max_abs_yaw_rate_in_accepted_dps": 34.4
+    },
+    "orb": {
+      "accepted": 190,
+      "of": 348,
+      "accepted_by_phase": {
+        "leg": "127/260",
+        "connector": "32/38",
+        "turn": "31/50"
+      },
+      "accepted_by_leg": {
+        "leg 1": "36/57",
+        "leg 2": "18/61",
+        "leg 3": "28/53",
+        "leg 4": "30/52",
+        "leg 5": "15/37"
+      },
+      "offset_m": {
+        "median": 5.6,
+        "p90": 9.9,
+        "max": 15.8
+      },
+      "mean_offset_east_north_m": [
+        -1.7,
+        2.2
+      ],
+      "rotation_deg": {
+        "median_abs": 1.57,
+        "p90_abs": 2.62
+      },
+      "scale": {
+        "median": 0.998,
+        "p10": 0.961,
+        "p90": 1.056
+      },
+      "heading_time_offset_s": -0.003,
+      "position_fit": {
+        "map_offset_east_m": [
+          -2.7,
+          -4.4,
+          -1.0
+        ],
+        "map_offset_north_m": [
+          2.4,
+          0.9,
+          3.8
+        ],
+        "time_offset_s": [
+          -0.261,
+          -0.316,
+          -0.211
+        ],
+        "note": "value, 95% block-bootstrap interval; vision - GPS = map offset + dt * velocity"
+      },
+      "max_abs_yaw_rate_in_accepted_dps": 34.4
+    }
+  }
+}
