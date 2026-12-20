@@ -200,8 +200,12 @@ over the village and fields in the west.
 - **below the map:** the current query as the model sees it, its top-1 tile, and the satellite at GPS.
 
 VPR runs once per second, so the estimate updates once per second. Keys: space pause, ← → 5 s, + −
-speed, 1–7 jump to a failure case, q quit. `--save file.mp4` writes a video instead. The still below is
-failure case 1, the 1.2 km jump.
+speed, 1–7 jump to a failure case, q quit.
+
+**Recording:** the whole flight at 2× speed is saved in
+[`outputs/results/visualization.mp4`](outputs/results/visualization.mp4) (174 s, 23 MB). It was made
+with `python visualize.py --save outputs/results/visualization.mp4 --speed 2 --crf 28`. The still below
+is failure case 1, the 1.2 km jump.
 
 ![Visualization at t = 84 s](outputs/results/visualization_still.jpg)
 
