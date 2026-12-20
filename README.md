@@ -13,10 +13,10 @@ structure (section 5).
 ## System architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   vid[/"Drone video + SRT"/] --> s1["1 · sample_frames<br>1 fps: 348 frames + GPS"]
   esri[/"Esri Wayback<br>Maxar, Aug 2024"/] ---> s2["2 · build_satellite_db<br>mosaic + 4,352 tiles"]
-  hf[/"Hugging Face<br>DINOv2 ViT-g ONNX"/] ---> s3a["3a · prepare_model<br>cut at layer 31"]
+  hf[/"Hugging Face<br>DINOv2 ONNX"/] ---> s3a["3a · prepare_model<br>cut at layer 31"]
   s1 -- frames --> s1b["1b · measure_scale<br>footprint from motion"]
   s1 --> s2
 
