@@ -47,6 +47,17 @@ against the satellite at its GPS position with SIFT + ORB, to ~5 m, which tells 
 errors (section 5). All positions are in metres east/north of a local origin, so a GPS fix and a tile
 centre compare directly.
 
+**One frame through the pipeline** (query 84, failure case 1):
+1. `sample_frames`: frame 2,517 at t = 84 s on leg 2, heading 140.5°, with its own GPS fix.
+2. `measure_scale`: its footprint is 353 × 199 m.
+3. `extract_descriptors`: rotated north-up, scaled to the tiles' 0.59 m/px, turned into one VLAD vector.
+4. `evaluate`: the top-1 tile is 1,220 m to the north-east. The correct tile ranks 20th, and the score gap
+   is 0.005, so the system was unsure.
+5. `register_check`: matched at its GPS position, it registers 9.4 m from GPS and 0.8° off. GPS is right,
+   so vision failed.
+6. `failure_cases`: picked as case 1 by the rule "largest top-1 error on a survey leg". Its neighbours are
+   103 m and 202 m off, so a motion prior or geometric re-ranking would remove it (section 6).
+
 ## Data and how to run
 
 | | |
