@@ -10,6 +10,43 @@ precisely, GPS agrees with the imagery to ~5 m, so the large errors are vision e
 overlapping tiles, the August-vs-October season gap, featureless grassland and repeated village
 structure (section 5).
 
+## System architecture
+
+```mermaid
+flowchart LR
+  vid[/"Drone video + SRT"/] --> s1["1 · sample_frames<br>1 fps: 348 frames + GPS"]
+  esri[/"Esri Wayback<br>Maxar, Aug 2024"/] ---> s2["2 · build_satellite_db<br>mosaic + 4,352 tiles"]
+  hf[/"Hugging Face<br>DINOv2 ViT-g ONNX"/] ---> s3a["3a · prepare_model<br>cut at layer 31"]
+  s1 -- frames --> s1b["1b · measure_scale<br>footprint from motion"]
+  s1 --> s2
+
+  subgraph retrieval ["Retrieval (~50 m)"]
+    s3b["3b · extract_descriptors<br>DINOv2 + VLAD (GPU)"]
+    s4["4 · evaluate<br>cosine top-k vs GPS"]
+    s5["5 · failure_cases<br>7 cases by rule"]
+    s3b -- vectors --> s4 -- per_query.csv --> s5
+  end
+
+  subgraph referee ["Referee (~5 m)"]
+    s5b["5b · register_check<br>SIFT + ORB vs satellite<br>at GPS, no model"]
+  end
+
+  s1b -- frames + footprint --> s3b
+  s2 -- tiles --> s3b
+  s3a -- model --> s3b
+  s1b -- frames + footprint --> s5b
+  s2 -- mosaic --> s5b
+  s4 --> viz["visualize<br>live viewer, GIF or MP4"]
+  s5 -- cases --> viz
+```
+
+Steps 1–3a prepare the inputs once. **Retrieval** (3b–5) describes frames and tiles with the same DINOv2 +
+VLAD descriptor, ranks tiles by cosine similarity and scores the top-k against GPS. It places a frame to
+~50 m. The **referee** (5b) uses neither the model nor the retrieval results. It registers each frame
+against the satellite at its GPS position with SIFT + ORB, to ~5 m, which tells vision errors from GPS
+errors (section 5). All positions are in metres east/north of a local origin, so a GPS fix and a tile
+centre compare directly.
+
 ## Data and how to run
 
 | | |
